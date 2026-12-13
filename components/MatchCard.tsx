@@ -182,7 +182,7 @@ export default function MatchCard({
 
   return (
     <>
-    <div className="rounded-xl border border-zinc-200 bg-white shadow-sm" aria-busy={spinning} aria-live="polite">
+    <div className="edu-card overflow-hidden" aria-busy={spinning} aria-live="polite">
       <div className="grid gap-px bg-zinc-200 md:grid-cols-2">
         <section className="overflow-hidden bg-white p-4 sm:p-6 projector:p-10">
           <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
@@ -205,7 +205,7 @@ export default function MatchCard({
               <p className="mt-1 font-mono text-sm text-zinc-600 sm:mt-2 sm:text-lg projector:text-2xl">
                 {shownStudent.studentNumber}
               </p>
-              <p className="mt-0.5 text-xl font-semibold leading-tight text-zinc-900 sm:mt-1 sm:text-3xl projector:text-6xl">
+              <p className="mt-0.5 font-serif text-xl font-semibold leading-tight text-zinc-900 sm:mt-1 sm:text-3xl projector:text-6xl">
                 {shownStudent.fullName}
               </p>
             </div>

@@ -35,7 +35,7 @@ export default function SyncStudentAccountsButton() {
         type="button"
         onClick={() => void handleSync()}
         disabled={busy}
-        className="inline-flex min-h-11 items-center rounded-md border border-zinc-300 bg-white px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:text-zinc-400"
+        className="inline-flex min-h-11 items-center rounded-xl border border-white/25 bg-white/10 px-3 text-sm font-medium text-[var(--edu-on-navy)] hover:bg-white/15 disabled:text-white/40"
       >
         {busy ? "Syncing…" : "Sync student accounts"}
       </button>
@@ -43,7 +43,7 @@ export default function SyncStudentAccountsButton() {
         <p
           role={result.ok && result.failed.length === 0 ? undefined : "alert"}
           className={`max-w-xs text-right text-xs ${
-            result.ok && result.failed.length === 0 ? "text-zinc-500" : "text-red-700"
+            result.ok && result.failed.length === 0 ? "text-[var(--edu-gold-soft)]" : "text-red-200"
           }`}
         >
           {result.ok

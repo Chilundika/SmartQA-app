@@ -27,7 +27,7 @@ export default function StudentAccountMenu() {
         type="button"
         onClick={() => void handleSignOut()}
         disabled={signingOut}
-        className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:text-zinc-400"
+        className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[var(--edu-on-navy)] hover:bg-white/10 disabled:text-white/40"
       >
         {signingOut ? "Signing out…" : "Log out"}
       </button>

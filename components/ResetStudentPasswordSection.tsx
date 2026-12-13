@@ -8,7 +8,7 @@ import {
 } from "@/lib/auth/resetStudentPassword";
 
 const inputClass =
-  "min-h-11 w-full max-w-xs rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none ring-zinc-900 focus:ring-2";
+  "min-h-11 w-full max-w-xs rounded-xl border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none ring-[var(--edu-navy)] focus:ring-2";
 
 type Pending = { studentNumber: string; fullName: string };
 
@@ -70,7 +70,7 @@ export default function ResetStudentPasswordSection() {
 
   return (
     <section className="mt-12 border-t border-zinc-200 pt-8">
-      <h2 className="text-lg font-semibold">Reset Student Password</h2>
+      <h2 className="font-serif text-xl">Reset Student Password</h2>
       <p className="mt-1 text-sm text-zinc-600">
         Set a student&apos;s password back to the default. They will have to choose a new password the next time they
         sign in.

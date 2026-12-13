@@ -350,10 +350,8 @@ function ActiveSession({
       <header className="mb-4 flex flex-col gap-3 sm:mb-6 sm:gap-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="hidden text-xs font-medium uppercase tracking-wide text-zinc-500 sm:block projector:hidden">
-              Matching session
-            </p>
-            <h1 className="truncate text-lg font-semibold tracking-tight text-zinc-900 sm:text-2xl projector:text-5xl">
+            <p className="edu-kicker hidden sm:block projector:hidden">Matching session</p>
+            <h1 className="truncate font-serif text-xl tracking-tight text-zinc-900 sm:text-3xl projector:text-5xl">
               {session.moduleName}
             </h1>
             <p className="mt-0.5 hidden text-sm text-zinc-600 sm:block projector:hidden">{session.dateCreated}</p>
@@ -553,7 +551,7 @@ function ActiveSession({
                 type="button"
                 onClick={handleBeginMatch}
                 disabled={stop !== null || paused}
-                className="inline-flex min-h-14 items-center rounded-lg bg-zinc-900 px-10 py-5 text-xl font-semibold text-white shadow-md hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:shadow-none projector:px-16 projector:py-8 projector:text-4xl"
+                className="inline-flex min-h-14 items-center rounded-2xl bg-zinc-900 px-10 py-5 text-xl font-semibold text-white shadow-md hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:shadow-none projector:px-16 projector:py-8 projector:text-4xl"
               >
                 Begin Match
               </button>
@@ -612,7 +610,7 @@ function ActiveSession({
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex-1 bg-zinc-50 text-zinc-900">
+    <div className="flex-1 text-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-8 projector:max-w-none projector:px-10 projector:py-12">
         {children}
       </div>

@@ -3,14 +3,36 @@
 @custom-variant projector (&:where(.projector, .projector *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --edu-navy: #102a43;
+  --edu-navy-mid: #243b53;
+  --edu-gold: #c9a227;
+  --edu-gold-soft: #e8d48b;
+  --edu-ink: #102a43;
+  --edu-paper: #fffdf8;
+  --edu-cream: #f4efe4;
+  --edu-on-navy: #fffdf8;
+  --background: #f4efe4;
+  --foreground: #102a43;
+
+  --color-white: #fffdf8;
+  --color-zinc-50: #f4efe4;
+  --color-zinc-100: #ebe3d4;
+  --color-zinc-200: #d9cdb8;
+  --color-zinc-300: #c4b394;
+  --color-zinc-400: #9a8768;
+  --color-zinc-500: #6e624c;
+  --color-zinc-600: #4d5f73;
+  --color-zinc-700: #334e68;
+  --color-zinc-800: #243b53;
+  --color-zinc-900: #102a43;
+  --color-zinc-950: #0b1d33;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-display);
   --font-mono: var(--font-geist-mono);
 
   --animate-reveal: reveal 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -50,10 +72,10 @@
   @keyframes timer-pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgb(245 158 11 / 0.55);
+      box-shadow: 0 0 0 0 rgb(201 162 39 / 0.55);
     }
     50% {
-      box-shadow: 0 0 0 10px rgb(245 158 11 / 0);
+      box-shadow: 0 0 0 10px rgb(201 162 39 / 0);
     }
   }
 }
@@ -68,28 +90,70 @@
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1200px 420px at 8% -12%, rgb(201 162 39 / 0.16), transparent 55%),
+    radial-gradient(900px 380px at 100% 0%, rgb(16 42 67 / 0.08), transparent 50%),
+    linear-gradient(180deg, rgb(255 253 248 / 0.4), transparent 28%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), "Segoe UI", system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+}
+
+.edu-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--edu-gold);
+}
+
+.edu-gold-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--edu-gold), var(--edu-gold-soft) 42%, transparent);
+}
+
+.edu-card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-zinc-200);
+  background: var(--color-white);
+  box-shadow: 0 1px 2px rgb(16 42 67 / 0.04), 0 10px 28px rgb(16 42 67 / 0.05);
 }
 
 html.dark {
   color-scheme: dark;
-  --background: #000000;
-  --foreground: #fafafa;
-  /* High-contrast remap of the light zinc/white tokens used across the app */
-  --color-white: #0a0a0a;
-  --color-zinc-50: #000000;
-  --color-zinc-100: #18181b;
-  --color-zinc-200: #3f3f46;
-  --color-zinc-300: #52525b;
-  --color-zinc-400: #a1a1aa;
-  --color-zinc-500: #a1a1aa;
-  --color-zinc-600: #d4d4d8;
-  --color-zinc-700: #e4e4e7;
-  --color-zinc-800: #f4f4f5;
-  --color-zinc-900: #fafafa;
-  --color-zinc-950: #ffffff;
+  --edu-navy: #102a43;
+  --edu-navy-mid: #1b2d41;
+  --edu-gold: #e4c86a;
+  --edu-gold-soft: #e8d48b;
+  --edu-ink: #f4efe6;
+  --edu-paper: #122033;
+  --edu-cream: #0b1524;
+  --edu-on-navy: #fffdf8;
+  --background: #0b1524;
+  --foreground: #f4efe6;
+  --color-white: #122033;
+  --color-zinc-50: #0b1524;
+  --color-zinc-100: #122033;
+  --color-zinc-200: #243b53;
+  --color-zinc-300: #334e68;
+  --color-zinc-400: #9fb3c8;
+  --color-zinc-500: #bcccdc;
+  --color-zinc-600: #d9e2ec;
+  --color-zinc-700: #e8eff5;
+  --color-zinc-800: #f0f4f8;
+  --color-zinc-900: #f4efe6;
+  --color-zinc-950: #fffdf8;
+}
+
+html.dark body {
+  background-image:
+    radial-gradient(1000px 380px at 10% -16%, rgb(228 200 106 / 0.08), transparent 50%),
+    radial-gradient(800px 320px at 100% 0%, rgb(36 59 83 / 0.55), transparent 48%);
 }
 
 html.theme-contrast {
@@ -122,7 +186,7 @@ html.projector body {
     bottom: 0;
     z-index: 30;
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.08);
+    box-shadow: 0 -8px 24px rgb(16 42 67 / 0.1);
   }
 
   html:not(.projector) .match-actions-spacer {
@@ -153,10 +217,6 @@ html.projector body {
 
   .print\:hidden {
     display: none !important;
-  }
-
-  .print\:block {
-    display: block !important;
   }
 
   .print\:block {

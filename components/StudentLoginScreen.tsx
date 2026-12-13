@@ -12,7 +12,7 @@ import { logSupabaseError } from "@/lib/db/errors";
 import { createClient } from "@/lib/supabase/client";
 
 const inputClass =
-  "min-h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none ring-zinc-900 focus:ring-2";
+  "min-h-11 w-full rounded-xl border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none ring-[var(--edu-navy)] focus:ring-2";
 
 export default function StudentLoginScreen() {
   const router = useRouter();
@@ -77,18 +77,18 @@ export default function StudentLoginScreen() {
   }
 
   return (
-    <div className="flex-1 bg-zinc-50 text-zinc-900">
-      <main className="mx-auto w-full max-w-md px-4 py-10 sm:px-6">
+    <div className="flex-1 text-zinc-900">
+      <main className="mx-auto w-full max-w-md px-4 py-10 sm:px-6 sm:py-14">
         <div className="mb-6 flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Student</p>
-            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Sign in</h1>
+            <p className="edu-kicker">Student</p>
+            <h1 className="mt-2 font-serif text-2xl tracking-tight sm:text-3xl">Sign in</h1>
             <p className="mt-1 text-sm text-zinc-600">Use your Student Number and password. You do not need an email address.</p>
           </div>
           <ThemeToggle />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
+        <form onSubmit={handleSubmit} className="edu-card space-y-4 p-6">
           <label className="block text-sm">
             <span className="mb-1 block font-medium text-zinc-700">Student Number</span>
             <input
@@ -123,7 +123,7 @@ export default function StudentLoginScreen() {
             type="submit"
             disabled={submitting}
             aria-busy={submitting}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-zinc-900 px-4 text-sm font-semibold text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-zinc-900 px-4 text-sm font-semibold text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
           >
             {submitting ? "Signing in…" : "Sign in"}
           </button>

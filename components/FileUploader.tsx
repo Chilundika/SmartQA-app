@@ -32,7 +32,7 @@ export default function FileUploader({ label, fileName, busy = false, onFileSele
     <div className="flex flex-wrap items-center gap-3">
       <label
         htmlFor={inputId}
-        className={`inline-flex min-h-11 cursor-pointer items-center rounded-md border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-800 shadow-sm hover:bg-zinc-50 ${
+        className={`inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-800 shadow-sm hover:bg-zinc-50 ${
           busy ? "pointer-events-none opacity-50" : ""
         }`}
       >

@@ -204,11 +204,12 @@ export default function SessionSetupPage() {
   }
 
   return (
-    <div className={`flex-1 bg-zinc-50 text-zinc-900 ${listsOpen ? "print:hidden" : ""}`}>
+    <div className={`flex-1 text-zinc-900 ${listsOpen ? "print:hidden" : ""}`}>
       <main className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
         <header className="mb-6 flex flex-wrap items-start justify-between gap-3 sm:mb-8">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Random Student–Question Matcher</h1>
+            <p className="edu-kicker">Session setup</p>
+            <h1 className="mt-2 font-serif text-2xl tracking-tight sm:text-3xl">Random Student–Question Matcher</h1>
             <p className="mt-1 text-sm text-zinc-600">
               Set up a session by naming the module and loading your students and question bank.
             </p>
@@ -455,7 +456,7 @@ export default function SessionSetupPage() {
                 onClick={handleStart}
                 disabled={!canStart || starting}
                 aria-busy={starting}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-zinc-900 px-5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 sm:w-auto"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-zinc-900 px-5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300 sm:w-auto"
               >
                 {starting ? "Starting…" : "Start Session"}
               </button>
@@ -541,7 +542,7 @@ export default function SessionSetupPage() {
 }
 
 const inputClass =
-  "min-h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm text-zinc-900 shadow-sm placeholder:text-zinc-400 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500";
+  "min-h-11 w-full rounded-xl border border-zinc-300 bg-white px-3 text-sm text-zinc-900 shadow-sm placeholder:text-zinc-400 focus:border-[var(--edu-navy)] focus:outline-none focus:ring-1 focus:ring-[var(--edu-navy)]";
 
 function parseCountdownMinutes(raw: string): number | null {
   const trimmed = raw.trim();
@@ -577,19 +578,19 @@ function Card({
 }) {
   const done = status === "confirmed";
   return (
-    <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
+    <section className="edu-card p-5 sm:p-6">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div className="flex items-start gap-3">
           <span
-            className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-              done ? "bg-emerald-600 text-white" : "bg-zinc-900 text-white"
+            className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+              done ? "bg-emerald-600 text-white" : "bg-[var(--edu-navy)] text-[var(--edu-gold-soft)]"
             }`}
             aria-hidden
           >
             {done ? "✓" : step}
           </span>
           <div>
-            <h2 className="font-semibold">{title}</h2>
+            <h2 className="font-serif text-lg">{title}</h2>
             {description && <p className="text-xs text-zinc-500">{description}</p>}
           </div>
         </div>

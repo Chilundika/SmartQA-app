@@ -34,7 +34,7 @@ export default function SoundToggle() {
         aria-expanded={open}
         aria-label={muted ? "Sound off" : "Sound settings"}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50"
       >
         {muted ? (
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -57,7 +57,7 @@ export default function SoundToggle() {
             onClick={() => setOpen(false)}
             className="fixed inset-0 z-30 cursor-default bg-black/30 md:hidden"
           />
-          <div className="fixed inset-x-3 top-20 z-40 max-h-[min(70dvh,24rem)] w-auto overflow-y-auto rounded-lg border border-zinc-200 bg-white p-3 text-zinc-900 shadow-lg md:absolute md:inset-auto md:right-0 md:top-full md:mt-1 md:w-72">
+          <div className="edu-card fixed inset-x-3 top-20 z-40 max-h-[min(70dvh,24rem)] w-auto overflow-y-auto p-3 text-zinc-900 md:absolute md:inset-auto md:right-0 md:top-full md:mt-1 md:w-72">
             <div className="mb-3 flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Sound</p>
               <button

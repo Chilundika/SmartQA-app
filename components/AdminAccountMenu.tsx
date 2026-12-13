@@ -48,12 +48,12 @@ export default function AdminAccountMenu() {
 
   return (
     <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
-      <p className="hidden truncate text-xs text-zinc-500 sm:block" title={email}>
+      <p className="hidden truncate text-xs text-[var(--edu-gold-soft)] sm:block" title={email}>
         {email}
       </p>
       <Link
         href="/change-password"
-        className="inline-flex min-h-11 items-center rounded-md border border-zinc-300 bg-white px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+        className="inline-flex min-h-11 items-center rounded-xl border border-white/25 bg-white/10 px-3 text-sm font-medium text-[var(--edu-on-navy)] hover:bg-white/15"
       >
         Change password
       </Link>
@@ -62,7 +62,7 @@ export default function AdminAccountMenu() {
         type="button"
         onClick={handleSignOut}
         disabled={signingOut}
-        className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:text-zinc-400"
+        className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-[var(--edu-on-navy)] hover:bg-white/10 disabled:text-white/40"
       >
         {signingOut ? "Signing out…" : "Log out"}
       </button>

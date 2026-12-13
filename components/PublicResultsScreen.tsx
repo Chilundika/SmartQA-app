@@ -33,7 +33,7 @@ export default function PublicResultsScreen({ sessionId }: { sessionId: string }
 
   if (session === undefined) {
     return (
-      <div className="flex-1 bg-zinc-50 text-zinc-900">
+      <div className="flex-1 text-zinc-900">
         <div className="mx-auto w-full max-w-3xl px-6 py-12">
           <p className="text-sm text-zinc-500">Loading results…</p>
         </div>
@@ -43,10 +43,10 @@ export default function PublicResultsScreen({ sessionId }: { sessionId: string }
 
   if (!session) {
     return (
-      <div className="flex-1 bg-zinc-50 text-zinc-900">
+      <div className="flex-1 text-zinc-900">
         <div className="mx-auto w-full max-w-3xl px-6 py-12">
-          <div className="rounded-lg border border-zinc-200 bg-white p-8 text-center">
-            <h1 className="text-xl font-semibold text-zinc-900">Session not found</h1>
+          <div className="edu-card p-8 text-center">
+            <h1 className="font-serif text-2xl text-zinc-900">Session not found</h1>
             <p className="mt-2 text-sm text-zinc-600">
               This results board is only available on the same device and browser where the session is running.
             </p>
@@ -59,11 +59,11 @@ export default function PublicResultsScreen({ sessionId }: { sessionId: string }
   const completed = session.matches.filter((m) => m.outcome === "completed").reverse();
 
   return (
-    <div className="flex-1 bg-zinc-50 text-zinc-900">
+    <div className="flex-1 text-zinc-900">
       <div className="mx-auto w-full max-w-3xl px-6 py-10">
         <header className="mb-8 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Live results</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-zinc-900">{session.moduleName}</h1>
+          <p className="edu-kicker">Live results</p>
+          <h1 className="mt-2 font-serif text-3xl tracking-tight text-zinc-900">{session.moduleName}</h1>
           <p className="mt-1 text-sm text-zinc-600">{session.dateCreated}</p>
           <p className="mt-3 text-lg tabular-nums text-zinc-700" aria-live="polite">
             {completed.length === 0

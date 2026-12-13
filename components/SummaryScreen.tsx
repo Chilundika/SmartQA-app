@@ -72,8 +72,8 @@ export default function SummaryScreen({ sessionId }: { sessionId: string }) {
     <Shell>
       <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Session summary</p>
-          <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">{session.moduleName}</h1>
+          <p className="edu-kicker">Session summary</p>
+          <h1 className="mt-2 font-serif text-2xl tracking-tight text-zinc-900 sm:text-3xl">{session.moduleName}</h1>
           <p className="mt-0.5 text-sm text-zinc-600">{session.dateCreated}</p>
           <p className="mt-2 text-sm text-zinc-600">
             {session.matches.length === 0
@@ -108,7 +108,7 @@ export default function SummaryScreen({ sessionId }: { sessionId: string }) {
           <button
             type="button"
             onClick={handleStartNew}
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-zinc-900 px-4 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-zinc-900 px-4 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800"
           >
             Start New Session
           </button>
@@ -240,7 +240,7 @@ export default function SummaryScreen({ sessionId }: { sessionId: string }) {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex-1 bg-zinc-50 text-zinc-900">
+    <div className="flex-1 text-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{children}</div>
     </div>
   );

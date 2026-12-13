@@ -63,19 +63,19 @@ export default function StudentDashboardScreen() {
   const empty = progress && progress.matches.length === 0;
 
   return (
-    <div className="flex-1 bg-zinc-50 text-zinc-900">
-      <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-        <div className="mb-6 flex items-start justify-between gap-3">
+    <div className="flex-1 text-zinc-900">
+      <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mb-8 flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Student</p>
-            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Check progression</h1>
+            <p className="edu-kicker">Student</p>
+            <h1 className="mt-2 font-serif text-2xl tracking-tight sm:text-3xl">Check progression</h1>
           </div>
           <ThemeToggle />
         </div>
 
         <div className="space-y-4">
           {error && (
-            <p role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
               {error}
             </p>
           )}
@@ -83,24 +83,28 @@ export default function StudentDashboardScreen() {
           {!error && !profile && <p className="text-sm text-zinc-600">Loading…</p>}
 
           {profile && (
-            <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-              <p className="text-lg font-medium text-zinc-900">Welcome, {profile.fullName}</p>
-              <button
-                type="button"
-                onClick={() => void handleSignOut()}
-                disabled={signingOut}
-                className="mt-4 inline-flex min-h-11 items-center rounded-md border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:text-zinc-400"
-              >
-                {signingOut ? "Signing out…" : "Log out"}
-              </button>
+            <div className="edu-card overflow-hidden">
+              <div className="edu-gold-bar" />
+              <div className="p-6">
+                <p className="font-serif text-2xl text-zinc-900">Welcome, {profile.fullName}</p>
+                <p className="mt-1 text-sm text-zinc-600">Your oral exam and matching history for this account.</p>
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  disabled={signingOut}
+                  className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:text-zinc-400"
+                >
+                  {signingOut ? "Signing out…" : "Log out"}
+                </button>
+              </div>
             </div>
           )}
 
           {profile && !error && !progress && <p className="text-sm text-zinc-600">Loading your history…</p>}
 
           {empty && (
-            <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-              <p className="text-base font-medium text-zinc-900">No sessions yet</p>
+            <div className="edu-card p-6">
+              <p className="font-serif text-xl text-zinc-900">No sessions yet</p>
               <p className="mt-1 text-sm text-zinc-600">
                 When your lecturer matches you in a session, your questions and scores will appear here.
               </p>
@@ -109,22 +113,22 @@ export default function StudentDashboardScreen() {
 
           {progress && progress.matches.length > 0 && (
             <>
-              <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
-                <h2 className="text-sm font-semibold text-zinc-900">Summary</h2>
-                <dl className="mt-3 grid gap-3 sm:grid-cols-3">
-                  <div>
-                    <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">Questions answered</dt>
-                    <dd className="mt-1 text-lg font-medium text-zinc-900">{progress.summary.answeredCount}</dd>
+              <section>
+                <h2 className="mb-3 font-serif text-xl text-zinc-900">Summary</h2>
+                <dl className="grid gap-3 sm:grid-cols-3">
+                  <div className="edu-card p-4">
+                    <dt className="edu-kicker">Questions answered</dt>
+                    <dd className="mt-2 font-serif text-3xl text-zinc-900">{progress.summary.answeredCount}</dd>
                   </div>
                   {progress.summary.averageLabel && (
-                    <div>
-                      <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">Average score</dt>
-                      <dd className="mt-1 text-lg font-medium text-zinc-900">{progress.summary.averageLabel}</dd>
+                    <div className="edu-card p-4">
+                      <dt className="edu-kicker">Average score</dt>
+                      <dd className="mt-2 font-serif text-3xl text-zinc-900">{progress.summary.averageLabel}</dd>
                     </div>
                   )}
-                  <div className={progress.summary.averageLabel ? "" : "sm:col-span-2"}>
-                    <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500">Topics covered</dt>
-                    <dd className="mt-1 text-sm text-zinc-800">
+                  <div className={`edu-card p-4 ${progress.summary.averageLabel ? "" : "sm:col-span-2"}`}>
+                    <dt className="edu-kicker">Topics covered</dt>
+                    <dd className="mt-2 text-sm leading-relaxed text-zinc-800">
                       {progress.summary.topics.length > 0 ? progress.summary.topics.join(", ") : "None yet"}
                     </dd>
                   </div>
@@ -143,8 +147,8 @@ export default function StudentDashboardScreen() {
 function HistoryTable({ progress }: { progress: StudentProgress }) {
   const showScore = progress.matches.some((match) => match.scoreLabel);
   return (
-    <section className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
-      <h2 className="border-b border-zinc-200 px-5 py-3 text-sm font-semibold text-zinc-900">History</h2>
+    <section className="edu-card overflow-hidden">
+      <h2 className="border-b border-zinc-200 px-5 py-3 font-serif text-xl text-zinc-900">History</h2>
       <div className="overflow-x-auto">
         <table className="min-w-full text-left text-sm">
           <thead className="bg-zinc-50 text-xs font-medium uppercase tracking-wide text-zinc-500">

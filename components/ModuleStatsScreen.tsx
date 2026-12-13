@@ -63,12 +63,12 @@ export default function ModuleStatsScreen({ initialModule }: { initialModule: st
   }
 
   return (
-    <div className="flex-1 bg-zinc-50 text-zinc-900">
+    <div className="flex-1 text-zinc-900">
       <main className="mx-auto w-full max-w-4xl px-6 py-10">
         <header className="mb-8 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">Read-only</p>
-            <h1 className="text-2xl font-semibold tracking-tight">Module stats</h1>
+            <p className="edu-kicker">Read-only</p>
+            <h1 className="mt-2 font-serif text-2xl tracking-tight sm:text-3xl">Module stats</h1>
             <p className="mt-1 text-sm text-zinc-600">
               Aggregates every saved session for a module on this device. Nothing here writes session data.
             </p>
